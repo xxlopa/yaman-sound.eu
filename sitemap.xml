@@ -4,9 +4,25 @@ permalink: /sitemap.xml
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for p in site.pages %}{% if p.url contains '.html' %}<url><loc>{{ p.url | absolute_url }}</loc></url>{% endif %}{% endfor %}
-{% for p in site.events %}{% if p.published %}<url><loc>{{ p.url | absolute_url }}</loc></url>{% endif %}{% endfor %}
-{% for p in site.crew %}{% if p.published %}<url><loc>{{ p.url | absolute_url }}</loc></url>{% endif %}{% endfor %}
-{% for p in site.sound_posts %}{% if p.published %}<url><loc>{{ p.url | absolute_url }}</loc></url>{% endif %}{% endfor %}
-{% for p in site.media_posts %}{% if p.published %}<url><loc>{{ p.url | absolute_url }}</loc></url>{% endif %}{% endfor %}
+  <url><loc>{{ '/' | absolute_url | xml_escape }}</loc></url>
+  {% assign seen = '/|/index.html|/label.html|' %}
+  {% for p in site.pages %}
+    {% assign marker = p.url | append: '|' | prepend: '|' %}
+    {% if p.url contains '.html' and p.published != false and p.redirect_url == nil and p.layout != 'release_redirect' %}
+      {% unless seen contains marker %}
+        <url><loc>{{ p.url | absolute_url | xml_escape }}</loc></url>
+        {% assign seen = seen | append: p.url | append: '|' %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+  {% assign public_docs = site.events | concat: site.crew | concat: site.sound_posts | concat: site.media_posts %}
+  {% for p in public_docs %}
+    {% assign marker = p.url | append: '|' | prepend: '|' %}
+    {% if p.published == true and p.redirect_url == nil and p.layout != 'release_redirect' %}
+      {% unless seen contains marker %}
+        <url><loc>{{ p.url | absolute_url | xml_escape }}</loc></url>
+        {% assign seen = seen | append: p.url | append: '|' %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
 </urlset>

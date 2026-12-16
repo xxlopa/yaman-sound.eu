@@ -1,0 +1,32 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://yamansound.eu/#website",
+      "url": "https://yamansound.eu/",
+      "name": "YAMAN SOUND",
+      "alternateName": "YAMAN",
+      "publisher": { "@id": "https://yamansound.eu/#organization" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://yamansound.eu/#organization",
+      "name": "YAMAN SOUND",
+      "alternateName": "YAMAN",
+      "url": "https://yamansound.eu/",
+      "description": {{ site.description | jsonify }},
+      "logo": {{ '/assets/img/yaman-recordings-logo.webp' | absolute_url | jsonify }},
+      "sameAs": [
+        "https://instagram.com/yaman__events",
+        "https://www.instagram.com/yaman_recordings/",
+        "https://www.facebook.com/yamanevent/",
+        "https://soundcloud.com/yaman_recordings",
+        "https://www.youtube.com/@yaman_recordings"
+      ]
+    }
+  ]
+}
+</script>

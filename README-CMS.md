@@ -1,75 +1,38 @@
 # YAMAN SOUND — GitHub Pages + Pages CMS
 
-Tahle verze zachovává původní vzhled webu, ale obsah je oddělený od HTML.
+## Deploy
 
-## Co se teď upravuje přes CMS
+This folder contains the full website source, not a generated `_site` directory. Pull the latest changes in GitHub Desktop first. Keep the existing repository's `.git` directory and any GitHub workflows. Replace the website files in the repository root with this package, and review the Changes tab before committing. Push to the GitHub Pages publishing branch. The custom domain in `CNAME` is `yamansound.eu`.
 
-- **Events** → `_events/`
-- **Crew** → `_crew/`
-- **Sound / Releases** → `_sound_posts/`
-- **Media / Videosets** → `_media_posts/`
-- **Site settings** → `_data/site.yml`
+## Content editing
 
-Pages CMS konfigurace je v `.pages.yml`.
+Open https://app.pagescms.org/ and select the existing website repository. The root `.pages.yml` configures the following content:
 
-## Jak nasadit
+| Content | Path |
+| --- | --- |
+| Events | `_events/` |
+| Crew | `_crew/` |
+| Releases | `_sound_posts/` |
+| Videosets | `_media_posts/` |
+| Rental | `_rental_items/` |
+| Site settings | `_data/site.yml` |
+| Legal | `privacy.md`, `terms.md` |
+| Media | `assets/uploads/` |
 
-1. Nahraj celý obsah této složky do repozitáře, ze kterého běží GitHub Pages.
-2. GitHub → **Settings → Pages** → publishing source nastav na branch, kde je web (typicky `main`, root `/`).
-3. Zkontroluj, že `CNAME` obsahuje `yaman-sound.eu`.
-4. Otevři **https://app.pagescms.org/** a přihlas se přes GitHub.
-5. Nainstaluj Pages CMS GitHub App jen pro YAMAN repozitář.
-6. Otevři YAMAN repo v Pages CMS. `.pages.yml` se načte automaticky.
+Create or edit content and save in Pages CMS; GitHub Pages rebuilds after the commit. Event dates use `event_date`, not Jekyll's reserved `date` field. Existing redirect pages preserve links to the Obscura track premieres and the former label page. Do not delete these redirects.
 
-## Přidání eventu
+For Sound/Release posts, supply the SoundCloud link and any available streaming links. Copy the free download link from the release description into the Free Download URL field; if absent, that button is hidden. Rental items can be published or unpublished, and optional photos can be added in the CMS.
 
-Pages CMS → **Events → New**
+## Newsletter and legal
 
-Vyplň:
-- title
-- date + date shown on site
-- venue
-- flyer (Upload)
-- status: Upcoming / Past
-- CZ + EN card text
-- CZ + EN detail
-- GoOut / Facebook / Instagram
-- lineup
-- `Show on homepage`, pokud má být event na homepage
+The supplied website currently embeds a Kit subscription form in `_includes/newsletter-kit.html`, on `/newsletter.html`. This integration is preserved. The newsletter poster, headline and text can be edited in Site settings. Older Brevo-related CMS settings are retained for compatibility; the active form is Kit, not Brevo. Test a real signup after deployment if needed.
 
-Klikni **Save**. Pages CMS udělá commit do GitHubu a GitHub Pages web znovu sestaví.
+Before using the privacy page for Meta Lead Ads, complete the actual operator name, IČO (if applicable), legal address and contact email in Site settings. Legal pages are `/privacy.html` and `/terms.html`. Review their text for the actual operator and services. Never put API secrets in this public repository.
 
-## Přidání Crew / Sound / Media
+## SEO
 
-Funguje stejně — **New → vyplnit → Save**.
+Global metadata is in `_layouts/default.html`; homepage structured data is in `_includes/seo-home.html`. The CMS provides optional SEO title/description overrides for events, crew, releases and media. Sitemap: `https://yamansound.eu/sitemap.xml`. After deploying, submit the sitemap and request homepage indexing in Google Search Console. Ranking is not guaranteed.
 
-U Media se v první verzi používá YouTube embed URL, např.:
-`https://www.youtube.com/embed/Kpx5cHtHu-k`
+## Local development
 
-## Newsletter
-
-Původní Netlify Function byla odstraněna, protože GitHub Pages neumí serverové funkce a způsobovala `405 Not Allowed`.
-
-Dočasně newsletter tlačítka vedou na `newsletter.html`. Jakmile vytvoříš veřejný Brevo signup formulář, vlož jeho URL v Pages CMS:
-
-**Site settings → Brevo public signup URL**
-
-Potom všechna newsletter CTA automaticky začnou odkazovat na Brevo, bez úpravy HTML.
-
-Pokud budeš chtít formulář přímo vložený do stránky (ne jen odkaz), můžeme v dalším kroku použít Brevo embed kód a zachovat YAMAN design.
-
-## Důležité
-
-- Složky začínající `_` jsou Jekyll collections. GitHub Pages je při buildu převede na HTML.
-- Neukládej na web API klíč Breva ani jiný secret.
-- Obrázky nahrané přes Pages CMS se ukládají do `assets/uploads/`.
-
-
-## Newsletter / Brevo
-
-The newsletter is embedded directly on `/newsletter.html` and submits to Brevo without exposing an API key. In Pages CMS → Site settings you can change the newsletter poster, headline, CZ/EN text, and the public Brevo form action URL (`sibforms.com/serve/...`). The Events page newsletter tile uses the same poster.
-
-
-## Rental
-
-Rental equipment is managed in **Pages CMS → Rental**. Each item has quantity, category, order and an optional product photo. Product photos uploaded later are stored under `assets/uploads/rental/` and appear automatically on `rental.html`.
+Use the existing Gemfile with Ruby/Bundler (`bundle install`, then `bundle exec jekyll serve`). The package does not contain Git history, OS metadata, generated output, or old deployment notes. Unreferenced images removed from this source are retained in a separate recovery archive; external references to those images are not verified.
