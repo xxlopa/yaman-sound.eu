@@ -13,7 +13,14 @@ layout: default
         {% if page.address %}<p>{{ page.address }}</p>{% endif %}
         {% if page.extra_info_en %}<p>{{ page.extra_info_en }}</p>{% endif %}
         <div class="button-row">
-          {% if page.ticket_url %}<a class="btn" href="{{ page.ticket_url }}" target="_blank" rel="noopener">{{ page.ticket_label | default: 'Tickets / GoOut' }}</a>{% endif %}
+          {% assign ticket_url = page.ticket_url | default: '' | strip %}
+          {% assign ticket_scheme = ticket_url | downcase | slice: 0, 8 %}
+          {% assign ticket_scheme_http = ticket_url | downcase | slice: 0, 7 %}
+          {% if ticket_scheme == 'https://' or ticket_scheme_http == 'http://' %}
+            <a class="btn" href="{{ ticket_url | escape }}" target="_blank" rel="noopener">{{ page.ticket_label | default: 'Tickets / GoOut' }}</a>
+          {% elsif page.ticket_label and page.ticket_label != empty %}
+            <span class="btn ghost">{{ page.ticket_label | escape }}</span>
+          {% endif %}
           {% if page.facebook %}<a class="btn secondary" href="{{ page.facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif %}
           {% if page.instagram %}<a class="btn secondary" href="{{ page.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
           <a class="btn secondary" href="{{ '/events.html' | relative_url }}">Back to events</a>
