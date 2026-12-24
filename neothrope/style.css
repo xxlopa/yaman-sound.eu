@@ -320,3 +320,14 @@ h2 em{color:var(--accent-bright);text-shadow:0 0 55px #dc26261a}
  .gift-action{min-height:85px}
  .gift-option .seal{width:57px;height:57px}
 }
+.chapter-content .heart-line{color:var(--accent-bright);font-size:clamp(23px,3vw,34px);font-weight:600;line-height:1.35;margin-top:24px}
+.mentor .chapter-content>p+p{margin-top:16px}
+.meaning .chapter-content>p{max-width:680px}
+@media(max-width:720px){.chapter-content .heart-line{font-size:24px}}
+.positivity .chapter-content>p+p,.support .chapter-content>p+p{margin-top:16px}
+.support{background:radial-gradient(ellipse at 50% 50%,rgba(148,163,184,.08),transparent 72%)}
+.support .chapter-content{max-width:980px}
+.support .chapter-content>p{max-width:680px}
+.support .chapter-content h2 em{color:#f4f4f5;text-shadow:0 0 42px #f4f4f520}
+.support .chapter-content .heart-line{color:var(--accent-bright)}
+@media(max-width:720px){.positivity .chapter-content h2,.support .chapter-content h2{font-size:clamp(42px,10vw,76px)}.positivity .chapter-content>p,.support .chapter-content>p{font-size:18px;line-height:1.55}}
